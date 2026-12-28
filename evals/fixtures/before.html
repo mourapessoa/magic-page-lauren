@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Meridian | Collections</title>
+<style>
+:root { --ink: #16283b; --line: #cad5dc; --brand: #06554f; --accent: #8348fe; --space: 16px }
+* {box-sizing:border-box}
+body {margin:0;font:16px sans-serif;color:var(--ink);background:#f4f6f8}
+main {width:1100px;margin:auto;padding:20px}
+h1,h2,p {font-size:16px;font-weight:400;margin:10px 0}
+header {padding:28px;background:linear-gradient(110deg,#c9c2ff,#f2cee1);border-radius:28px}
+section {background:white;border-radius:16px;padding:19px;margin:12px 0}
+.summary {display:flex;gap:11px}
+.summary section {flex:1;box-shadow:0 12px 20px #26375933}
+button {width:100%;padding:20px;background:var(--accent);color:white;border:0;border-radius:18px;font:inherit;outline:none}
+input {height:40px}
+table {min-width:840px;width:100%;text-align:left}
+td,th {padding:9px}
+#locale {width:130px;white-space:nowrap;overflow:hidden}
+#modal {position:fixed;left:880px;top:360px;width:320px;background:white;padding:20px;border:2px solid var(--line)}
+</style></head>
+<body><main>
+<header id="hero"><h1 id="title">Unlock your potential</h1><p id="subtitle">Welcome to your next-level solution.</p></header>
+<div class="summary"><section id="total">Overdue · €1,840.30</section><section id="duplicate">Overdue · €1,840.30</section></div>
+<section><h2>Accounts</h2>
+<form><input id="account" placeholder="Account"><button id="apply">Go</button></form>
+<p id="locale" lang="de">Zahlungsvereinbarung überprüfen</p>
+<table id="ledger"><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Balance</th></tr></thead>
+<tbody><tr><td>DE-279</td><td>Nordlicht Maschinenbau</td><td>12 Jan</td><td>€1,840.30</td></tr></tbody></table>
+<div id="matches"></div></section>
+<div id="modal" role="dialog"><p>Review</p></div></main></body></html>

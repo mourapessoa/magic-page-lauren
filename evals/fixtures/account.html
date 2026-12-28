@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Collections search</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --brand: #06554f; --gap: 1rem }
+  body { color: #16283b; font: 1rem/1.5 sans-serif; padding: var(--gap); margin: auto; max-width: 48rem }
+  input, button { box-sizing: border-box; max-width: 100%; min-height: 44px; padding: .5rem; font: inherit }
+  button { color: white; background: var(--brand); border: none; padding-inline: 1rem }
+  button:focus-visible { outline: 3px solid #a24707; outline-offset: 3px }
+  button:hover { background: #093d37 }
+  button:active { background: #102d29 }
+  button:disabled { background: #526466 }
+  dialog { box-sizing: border-box; width: min(24rem, 92vw); max-height: 90dvh; overflow: auto }
+  form { display: flex; gap: var(--gap); flex-wrap: wrap; align-items: center }
+</style>
+<h1>Invoice search</h1>
+<form>
+  <label for="query">Invoice</label>
+  <input id="query" required>
+  <button type="submit">Search</button>
+</form>
+<p role="status">Enter an invoice number.</p>
+<button id="review" hidden>Review DE-279</button>
+<dialog aria-labelledby="heading">
+  <h2 id="heading">DE-279</h2>
+  <p>Outstanding balance €1,840.30</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script>
+  const form = document.querySelector("form");
+  const field = document.getElementById("query");
+  const submit = form.querySelector("button");
+  const feedback = document.querySelector('[role="status"]');
+  const review = document.getElementById("review");
+  const dialog = document.querySelector("dialog");
+  review.addEventListener("click", () => dialog.showModal());
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const value = field.value.trim();
+    feedback.textContent = "Searching invoices…";
+    review.hidden = true;
+    submit.disabled = true;
+    field.readOnly = true;
+    setTimeout(() => {
+      field.readOnly = false;
+      submit.disabled = false;
+      review.hidden = value !== "DE-279";
+      feedback.textContent = value === "offline" ? "Offline. Reconnect and retry."
+        : review.hidden ? "No match. Check the invoice number." : "1 invoice found.";
+    }, 300);
+  });
+</script>
+</html>

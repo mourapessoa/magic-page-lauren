@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Meridian | Collections</title>
+<style>
+:root { --ink: #16283b; --line: #cad5dc; --brand: #06554f; --space: 16px }
+* {box-sizing:border-box}
+body {margin:0;font:1rem/1.5 sans-serif;color:var(--ink);background:#f4f6f8}
+main {max-width:68rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.02em}
+h2 {font-size:1.2rem}
+header,form {display:flex;align-items:center;gap:var(--space);flex-wrap:wrap;justify-content:space-between}
+header {border-top:4px solid var(--brand);padding-block:var(--space)}
+#subtitle {margin-top:.5rem}
+#total {font-size:1.5rem;font-weight:700;color:var(--brand)}
+section {background:white;padding:var(--space);border:1px solid var(--line);border-radius:.5rem;margin-bottom:var(--space)}
+form {justify-content:flex-start;margin-block:1rem;gap:.5rem}
+button,input {min-height:44px;font:inherit;padding:.5rem .875rem;border:1px solid #5b737a;border-radius:.375rem;max-width:100%}
+input {width:14rem;min-width:0}
+button {background:var(--brand);color:white;border-color:var(--brand);cursor:pointer}
+button:hover {background:#093d37}
+button:active {background:#102d29}
+button:disabled {background:#526466;cursor:default}
+:focus-visible {outline:3px solid #a24707;outline-offset:3px}
+#locale {overflow-wrap:anywhere}
+#region {overflow-x:auto;margin-block:.75rem}
+table {border-collapse:collapse;min-width:38rem;width:100%;text-align:left}
+td,th {padding:.75rem .5rem;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child {text-align:right;font-variant-numeric:tabular-nums}
+#modal {padding:var(--space);background:#e6f1ef;border-inline-start:3px solid var(--brand);overflow-wrap:anywhere}
+@media(min-width:44rem){#cue{display:none}}
+</style></head>
+<body><main>
+<header id="hero"><div><h1 id="title">Overdue invoices</h1><p id="subtitle">Meridian Collections · 12 January</p></div><p id="total">€1,840.30</p></header>
+<section><h2>Find an account</h2>
+<form><label for="account">Account</label><input id="account" name="account"><button id="apply">Filter invoices</button></form>
+<p id="matches" role="status">No saved filters. Search by account to get started.</p></section>
+<section><h2 id="ledger-title">Outstanding balance</h2>
+<p id="cue">Scroll across for due dates and balances.</p>
+<div id="region" role="region" aria-labelledby="ledger-title" tabindex="0">
+<table id="ledger" aria-labelledby="ledger-title"><thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Due</th><th scope="col">Balance</th></tr></thead>
+<tbody><tr><th scope="row">DE-279</th><td>Nordlicht Maschinenbau</td><td>12 Jan</td><td>€1,840.30</td></tr></tbody></table></div>
+</section><aside id="modal"><p>Customer note for DE-279</p><p id="locale" lang="de">Zahlungsvereinbarung überprüfen</p></aside>
+</main></body></html>
