@@ -13,6 +13,8 @@ After the discovery reply, post **Magic Page Lauren implementation plan** in cha
 9. Functional impact, retained contracts, risks and how to reverse the change without disturbing other work.
 10. Acceptance criteria with observable outcomes, tests, all seven [baseline viewports](visual-regression.md) unless a supported product constraint justifies a documented substitution, browser availability, before/after evidence and fallback checks.
 
+For a complete redesign show the existing and proposed reading order, layout regions and actions. For each reported defect name the component, observable baseline (or measure after approval), target and test. For business panels use the [dashboard checks](dashboard.md). Include the audience and cadence in item 1, [KPI choices and their definitions](dashboard-designer.md) in item 3, reading order and detail paths in items 4 and 5, refresh behavior in item 6 and reconciliation checks in item 10. Keep these inside the ten items.
+
 Make material assumptions visible for explicit confirmation. Keep the proposal proportionate to the task. A documentation-only plan can mark UI changes inapplicable and validate accuracy against source. Finish with the following wording in Portuguese, or its faithful translation in the user's language.
 
 > Este é o plano de implementação da Magic Page Lauren. Deseja aprovar este modo de execução?

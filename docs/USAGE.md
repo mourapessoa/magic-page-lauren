@@ -2,6 +2,27 @@
 
 Start in the relevant application directory. The examples use Codex syntax. For Claude Code, Cursor, Devin or a file-reading agent, [use the corresponding entry point](INSTALLATION.md) and keep the rest of the request. Mention the page, task, data that must survive and any non-negotiable constraint. Use an explicit mention to choose the skill. The command is part of the prompt. There is no separate Lauren CLI.
 
+## Business dashboard implementation
+
+Ask for `$magic-page-lauren dashboard rebuild the delivery report around overdue orders and resize the two filter buttons`. For a complete business redesign, natural wording such as “refaça o dashboard por completo, estilo Power BI” also activates [DASHBOARD](../.agents/skills/magic-page-lauren/references/dashboard.md) with REDESIGN. The reference describes the desired analytical experience. The implementation uses the existing application stack.
+
+Name the route and the business question. After discovery, expect a proposed reading order, compact desktop and touch layouts, a test for each named control and a target for what fits on the working screen. Approve that plan to start implementation. A request for analysis alone remains read-only.
+
+If the screen looks identical after an approved implementation, confirm the active [installed copy](INSTALLATION.md), changed files, loaded route, build and winning styles. Require comparable captures, action dimensions and functional results. Keep failed criteria open. A browser limitation leaves visual verification partial.
+
+### Dashboard Designer
+
+`dashboard-designer` is an alternate spelling of DASHBOARD in a Lauren prompt. The usual Codex, Claude Code, Cursor and Devin invocation stays the same. There is one installation and one approval flow.
+
+| Request | Expected behavior |
+| --- | --- |
+| `$magic-page-lauren dashboard-designer compare the KPIs in this CRM export, analysis only` | Return the decision, definitions, denominators, uncertainty, data cutoff and appropriate comparisons in chat. |
+| `$magic-page-lauren dashboard compare BI options for a small operations team, advice only` | Compare the existing reporting stack with suitable tools. Explain disqualifying constraints and a pilot to validate the choice. |
+| `$magic-page-lauren dashboard design an on-call monitoring view` | Inspect, ask five questions and plan for alert severity, stale samples, recovery and a path to the affected service. Wait for explicit approval. |
+| `$magic-page-lauren dashboard-designer refaça o painel de vendas da diretoria` | Plan the executive narrative, KPI comparisons and navigation to the underlying records. On approval implement and verify the new hierarchy and interactions. |
+
+In the [offline sales example](../.agents/skills/magic-page-lauren/assets/dashboard.html), choose a semester, select a region directly in the ranking and return with **Todas as regiões**. Check that the period survives and the title, monthly comparison, leader, exception count and CSV follow the current subset.
+
 ## Whole-screen review
 
 Use `MAGIC` to review visible copy, hierarchy, grouping, narrow layouts, duplicate actions and interaction states together. A request for suggestions stays in chat. Add a target and the desired outcome. For example, ask to preserve invoice identifiers and verify that the date range shown on screen matches the export.

@@ -128,3 +128,11 @@ class Tools(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evidence.score(sample)
         self.assertNotEqual(cli("evidence.py", "score", stdin="broken").returncode, 0)
+
+    def test_dashboard_suggestion_and_required_pair(self):
+        data = [dict(command="DASHBOARD", evidence="Comparison below first viewport",
+                     count=1, reach=2, impact=3, complexity=2)]
+        self.assertEqual(evidence.suggest(data)["measured"], data)
+        result = cli("visual.py", str(FIXTURES / "before.html"), "--dashboard", "--output", "frames")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--dashboard requires --after", result.stderr)

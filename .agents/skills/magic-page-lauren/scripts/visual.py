@@ -7,6 +7,7 @@ import sys
 
 VIEWPORTS = [(320, 640), (375, 812), (430, 932), (768, 1024),
              (1024, 768), (1440, 900), (1920, 1080)]
+LAPTOP = (1366, 768)
 LIMIT = 2 * 1024 * 1024
 CSP = """<!doctype html><meta http-equiv="Content-Security-Policy"
 content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">"""
@@ -18,7 +19,7 @@ PROBE = """() => {
 }"""
 MEASURE = """() => {
   const root = document.documentElement;
-  const nodes = [...document.querySelectorAll('main,header,nav,section,h1,h2,p,table,th,td,button,input,select,textarea,dialog,[role],[data-qa]')];
+  const nodes = [...document.querySelectorAll('main,header,nav,section,h1,h2,p,figure,canvas,dl,dd,table,tbody tr,th,td,button,input,select,textarea,dialog,[role],[data-qa]')];
   return {
     viewport: [innerWidth, innerHeight],
     page_overflow: Math.max(0,root.scrollWidth-root.clientWidth),
@@ -26,18 +27,43 @@ MEASURE = """() => {
     external_or_script: document.querySelectorAll('script,iframe,link[rel=stylesheet],img:not([src^="data:"])').length,
     nodes: nodes.slice(0,300).map((el, index) => {
       const box = el.getBoundingClientRect(), s = getComputedStyle(el);
+      const button = el.matches('button,[role="button"],input[type="submit"],input[type="button"],input[type="reset"]');
+      const shown = !!(box.width && box.height && s.visibility === 'visible' && s.opacity !== '0');
+      const parentWidth = el.parentElement?.clientWidth || 0;
+      const stretched = parentWidth > 0 && box.width >= 180 && box.width > 0.8 * parentWidth;
       return {
+        shown, button, parent_width: parentWidth,
         index, tag: el.localName, id: el.id, role: el.getAttribute('role'),
         rect: [box.x,box.y,box.width,box.height].map(Math.round),
         font: s.fontSize, weight: s.fontWeight, color: s.color,
         overflow: s.overflowX, excess: Math.max(0,el.scrollWidth-el.clientWidth),
         outside: box.left < -1 || box.right > root.clientWidth+1,
         label_hint: !!(el.labels?.length || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')),
-        large_button_candidate: el.localName === 'button' && innerWidth >= 1024 &&
-          box.width > 0.8 * el.parentElement.clientWidth && box.width >= 360
+        large_button_candidate: shown && button && innerWidth >= 1024 &&
+          (box.height > 48 || box.width >= 320 || stretched)
       };
     })
   };
+}"""
+ROWS_IN_VIEW = """() => {
+  // Integer client sizes round fractional CSS boxes.
+  const tolerance = 0.5;
+  const rows = Array.from(document.querySelectorAll('tbody tr')).slice(0,300);
+  return rows.filter(row => {
+    const box = row.getBoundingClientRect();
+    if (!box.width || !box.height || box.left < 0 || box.top < 0 ||
+        box.right > document.documentElement.clientWidth || box.bottom > innerHeight) return false;
+    for (let el = row; el; el = el.parentElement) {
+      const style = getComputedStyle(el);
+      if (style.visibility !== 'visible' || style.opacity === '0') return false;
+      if (style.overflowX === 'visible' && style.overflowY === 'visible') continue;
+      const parent = el.getBoundingClientRect();
+      const x = parent.left + el.clientLeft, y = parent.top + el.clientTop;
+      if (style.overflowX !== 'visible' && (box.left < x-tolerance || box.right > x+el.clientWidth+tolerance)) return false;
+      if (style.overflowY !== 'visible' && (box.top < y-tolerance || box.bottom > y+el.clientHeight+tolerance)) return false;
+    }
+    return true;
+  }).length;
 }"""
 DIFF = """async images => {
   const data = [];
@@ -72,7 +98,38 @@ def snapshot(path):
     return raw.decode("utf-8-sig")
 
 
-def render(browser, sources, output):
+def dashboard_comparison(before, after):
+    """Compare geometry only. Counts exclude rows clipped by their scroll container."""
+    def geometry(frame):
+        return [(n["tag"], n["rect"]) for n in frame["nodes"] if n["shown"]]
+
+    def measures(frame):
+        return {
+            "rows_in_view": frame["rows_in_view"],
+            "actions": [{"id": n["id"], "index": n["index"], "size": n["rect"][2:],
+                         "parent_width": n["parent_width"], "review": n["large_button_candidate"]}
+                        for n in frame["nodes"] if n["button"] and n["shown"]],
+        }
+
+    old, new = geometry(before), geometry(after)
+    issues = []
+    if not old or not new:
+        issues.append("Missing rendered layout evidence")
+    elif old == new:
+        issues.append("Sampled layout unchanged")
+    initial, final = measures(before), measures(after)
+    if initial["actions"] and not final["actions"]:
+        issues.append("All sampled actions disappeared")
+    if initial["rows_in_view"] and not final["rows_in_view"]:
+        issues.append("No complete table rows remain in view")
+    if any(a["review"] for a in final["actions"]):
+        issues.append("Review large desktop actions")
+    if after["page_overflow"]:
+        issues.append("Horizontal page overflow")
+    return {"before": initial, "after": final, "review": issues}
+
+
+def render(browser, sources, output, dashboard=False):
     # Keep page scripts blocked. Only the constant probes above run in the browser.
     report = {"engine": "Playwright", "browser": browser.browser_type.name,
               "version": browser.version, "status": "partial",
@@ -90,7 +147,7 @@ def render(browser, sources, output):
             raise ValueError("Selector, custom property or computed style probe failed")
         report["css_probe"] = "passed"
         page.close()
-        for width, height in VIEWPORTS:
+        for width, height in (VIEWPORTS + [LAPTOP] if dashboard else VIEWPORTS):
             frames = {}
             images = []
             for phase, html in sources.items():
@@ -101,6 +158,8 @@ def render(browser, sources, output):
                     page.evaluate("document.fonts.ready.then(() => true)")
                     page.add_style_tag(content="*,*::before,*::after{animation:none!important;transition:none!important}")
                     info = page.evaluate(MEASURE)
+                    if dashboard:
+                        info["rows_in_view"] = page.evaluate(ROWS_IN_VIEW)
                     if info["viewport"] != [width, height]:
                         raise ValueError(f"Viewport mismatch at {width}")
                     if info["omitted_nodes"] or info["external_or_script"]:
@@ -120,6 +179,10 @@ def render(browser, sources, output):
                     frames["changed_pixels"] = compare.evaluate(DIFF, images)
                 finally:
                     compare.close()
+                if dashboard:
+                    comparison = dashboard_comparison(frames["before"], frames["after"])
+                    frames["dashboard"] = comparison
+                    report["issues"].extend(f"{width}: {issue}" for issue in comparison["review"])
             report["frames"].append(frames)
     finally:
         context.close()
@@ -132,7 +195,11 @@ def main():
     parser.add_argument("--after", type=Path)
     parser.add_argument("--output", type=Path, required=True, help="New directory under current directory")
     parser.add_argument("--browser", choices=("chromium", "firefox", "webkit"), default="chromium")
+    parser.add_argument("--dashboard", action="store_true",
+                        help="Compare report layouts and actions, adding a 1366x768 frame")
     args = parser.parse_args()
+    if args.dashboard and not args.after:
+        parser.error("--dashboard requires --after")
     try:
         sources = {"before": snapshot(args.before)}
         if args.after:
@@ -144,7 +211,7 @@ def main():
         with sync_playwright() as pw:
             with getattr(pw, args.browser).launch(headless=True, timeout=20000) as browser:
                 output.mkdir(mode=0o700)
-                report = render(browser, sources, output)
+                report = render(browser, sources, output, dashboard=args.dashboard)
         with (output / "report.json").open("x", encoding="utf-8") as stream:
             json.dump(report, stream, indent=2)
     except Exception as exc:

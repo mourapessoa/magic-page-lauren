@@ -1,4 +1,4 @@
 interface:
   display_name: "Magic Page Lauren"
   short_description: "Find UI clutter, repair broken layouts and verify the result"
-  default_prompt: "Use $magic-page-lauren magic to review this screen and suggest the most useful fixes for mobile and desktop."
+  default_prompt: "Use $magic-page-lauren to redesign this screen, implement the approved plan and verify the rendered changes on mobile and desktop."

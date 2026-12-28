@@ -5,6 +5,8 @@ Inspect the target first. Reuse one evidence record. For missing context verify 
 | Signal | Route |
 | --- | --- |
 | Generic phrasing combined with visual noise or disconnected actions | MAGIC |
+| A dashboard lacks trustworthy comparators, uses stale totals or mixes decision windows | DASHBOARD |
+| Oversized controls or repeated KPI tiles push the business comparison off screen | DASHBOARD |
 | Date, status and other controls scattered across a single result set | FILTERS |
 | Missing product context or design record | INIT or DOCUMENT respectively |
 | Inconsistent spacing, gutters or alignment | LAYOUT |

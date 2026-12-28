@@ -1,6 +1,41 @@
 # Verification record
 
-## Scope
+## Dashboard upgrade
+
+Two synthetic scenarios separate a controlled browser comparison from an agent completing a redesign. Both used an offline Firefox-compatible browser. No customer dashboard was involved.
+
+The local suite passed 32 tests including 17 numbered scenarios. Package validation checked 31 command routes, the dashboard-designer alias and 41 prompt examples. The Codex app server recognized the isolated installation via `skills/list` despite warnings about temporary helper binaries and Linux namespaces. This checks discovery independently of the file-based trial below.
+
+### Dashboard Designer trial
+
+A separate reviewer received an isolated Lauren installation and an invented three-team CRM summary. Given a read-only `dashboard-designer` request, the reviewer computed a combined 10 wins out of 12 decisions (83.3%), excluded open deals and left the team with zero decisions unrated. It distinguished the scheduled update from a confirmed refresh and proposed a native CRM check before a Power BI pilot. The review made no claim about a real connector or license.
+
+A subsequent plan request produced five questions and a pause, followed on reply by a ten-part proposal for a notebook meeting and quick mobile lookup. The approval question and three choices were present. File hashes for the source brief and CSV were unchanged. This trial ended at the plan. No audience study or five-second comprehension test took place.
+
+### Agent-led implementation
+
+In a disposable workspace, the agent received a Portuguese MAGIC request to rebuild a delivery dashboard in a compact Power BI style and fix oversized buttons. It inspected the page, asked five questions and waited. The reply prioritized delays and a 1366 × 768 notebook. The ten-part OPERATE plan included REDESIGN and DASHBOARD with separate mobile and desktop criteria. The test file's hash matched the original after discovery and again after the plan.
+
+On explicit approval the agent modified the single authorized HTML file. The duplicated total became one summary. The two late orders appeared first. Keyboard and pointer or emulated touch tests switched from six records to the two delayed orders and back. The following measurements use the default filter at 1366 × 768.
+
+| Observation | [Before](evidence/deliveries-before.png) | [After](evidence/deliveries-after.png) |
+| --- | ---: | ---: |
+| First row top | 759 px | 292 px |
+| Complete rows visible | 0 | 6 |
+| Ver só atrasos | 633 × 76 | 131 × 34 |
+| Todas as entregas | 633 × 76 | 159 × 34 |
+
+This trial exercised the file-based workflow. It demonstrates one agent run on a local fixture. The result depends on the host, application, permissions and approved plan.
+
+### Sales example and detection
+
+The [sales report](../.agents/skills/magic-page-lauren/assets/dashboard.html) is a hand-authored interactive example. Its [baseline stylesheet](fixtures/dashboard-before.css) applies oversized cards and controls to the same data. Compare the [oversized view](evidence/dashboard-before.png), [compact view](evidence/dashboard-after.png) and [phone layout](evidence/dashboard-mobile.png). In the laptop captures the chart starts at 720 px and then at 291 px. Five complete rows fit after the redesign. The two default actions are 34 px tall on the laptop and 44 px tall on the phone.
+
+The browser tests exercise the seven baseline sizes plus 1280 × 720 and 1366 × 768. They verify the filtered first-half South region total against monthly and channel rows, compare the downloaded CSV with the table and check Escape, cancellation, reset and local scrolling. The headline, leader share, number of months meeting target and below-target channel count matched the selected subset. Keyboard and simulated touch tests drilled into a region and returned to the original view, retaining the selected period and restoring focus. An early run exposed a label locator failure and fractional client-width rounding at 1024 px. Explicit form labels and a half-pixel allowance for integer client sizes resolved those checks.
+
+In a separate command-line trial, two snapshots differed only in heading color. With `--dashboard`, the helper found changed pixels but identical sampled geometry in all eight frames and returned exit code 2. It also flagged the tall action at every desktop width. The probe checks layout signals. Actual improvement still requires inspecting the rendered task.
+
+## Earlier release checks
 
 This run used local, synthetic examples, an isolated Codex workspace and a Firefox-compatible headless browser. It exercised the installable skill, helper scripts and selected conversations. It did not modify a consumer project, query production data or establish cross-browser conformance.
 

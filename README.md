@@ -1,4 +1,4 @@
-# ![Magic Page Lauren](docs/assets/magic-page-lauren.png)
+# ![Magic Page Lauren. À esquerda, o site original com a sigla IA. À direita, a versão refinada com o lápis e os brilhos da Magic.](docs/assets/magic-page-lauren.png)
 
 <p align="center">
   <samp>Intelligent UX/UI Engineering</samp><br>
@@ -13,29 +13,34 @@
 
 A Lauren sugere o que mudar, implementa o plano aprovado e verifica o resultado em telas de tamanhos diferentes.
 
-Comece com **MAGIC**. O pedido abaixo funciona no chat de um agente com acesso a este repositório.
+Para **transformar um dashboard**, abra o projeto no agente, selecione a skill e envie o pedido abaixo. Troque o nome do painel e a decisão de negócio conforme o seu caso.
 
 ```text
-Leia o SKILL.md em
-.agents/skills/magic-page-lauren/
-e siga os guias indicados.
-
-MAGIC
-Examine evals/fixtures/phone.png.
-O que atrapalha a consulta?
-Só sugira ajustes. Não edite.
+DASHBOARD
+Refaça por completo o painel de vendas.
+Preciso ver quais canais estão abaixo da meta.
+Quero uma visão de negócio compacta, estilo Power BI.
+Agrupe os filtros e corrija os botões grandes.
+Após a aprovação, implemente e mostre o antes e o depois
+em 1366 × 768 e no celular.
 ```
 
-Para usar no seu projeto, substitua o caminho da [captura de exemplo](evals/fixtures/phone.png) pela página ou pelo componente a revisar. A Lauren apresenta as prioridades com evidência, impacto e uma forma de verificar cada sugestão.
+A Lauren inspeciona a tela, faz cinco perguntas e apresenta o plano. Escolha **Aprovar e executar** para iniciar a implementação. Para receber apenas sugestões, peça `MAGIC revise a tela de vendas sem editar`.
+
+O **DASHBOARD** já inclui o [Dashboard Designer](.agents/skills/magic-page-lauren/references/dashboard-designer.md). A Lauren identifica quem decide, qual indicador muda a decisão e quando os dados ficam disponíveis. Na revisão de vendas, por exemplo, ela verifica quantas negociações sustentam cada taxa antes de comparar equipes.
+
+Para avaliar apenas os indicadores, use `$magic-page-lauren dashboard-designer avalie os KPIs comerciais e explique quais comparações são confiáveis, sem editar arquivos`.
+
+[Ver o painel de exemplo](evals/evidence/dashboard-after.png) · [Comparar com o anterior](evals/evidence/dashboard-before.png) · [Ver no celular](evals/evidence/dashboard-mobile.png)
 
 <details>
 <summary><strong>English quick start</strong></summary>
 
-Copy the complete [skill directory](.agents/skills/magic-page-lauren) into `.agents/skills/` in an authorized repository, or `.claude/skills/` for Claude Code. Select the skill in your agent and ask for `MAGIC review the checkout and suggest improvements without editing files`. A file-reading agent can also read SKILL.md and follow its linked guides directly.
+Copy the complete [skill directory](.agents/skills/magic-page-lauren) into `.agents/skills/` in an authorized repository, or `.claude/skills/` for Claude Code. Select the skill and request `DASHBOARD rebuild sales reporting around missed targets and fix the oversized toolbar`. For a review only, use `MAGIC review the checkout without editing files`. A file-reading agent can also read SKILL.md and follow its linked guides directly.
 
 For UI changes, Lauren inspects the project, asks five questions and waits for approval of the implementation plan. After approval, it changes the scoped files and reports what it could verify on mobile and desktop.
 
-[Agent setup](docs/INSTALLATION.md) · [Usage](docs/USAGE.md) · [All 30 commands](docs/MODES.md) · [Architecture](docs/ARCHITECTURE.md) · [Test results](evals/RESULTS.md)
+[Agent setup](docs/INSTALLATION.md) · [Usage](docs/USAGE.md) · [All 31 commands](docs/MODES.md) · [Architecture](docs/ARCHITECTURE.md) · [Test results](evals/RESULTS.md)
 
 </details>
 
@@ -66,6 +71,8 @@ python3 scripts/install.py \
 ```
 
 O instalador preserva versões existentes. Para instalar manualmente, copie a [pasta magic-page-lauren](.agents/skills/magic-page-lauren) inteira para `.agents/skills/` ou, no Claude Code, para `.claude/skills/`. O uso das instruções dispensa Python.
+
+**Já instalou uma versão anterior?** O instalador faz uma cópia local. Atualizar o repositório da Lauren não atualiza automaticamente seus projetos. Confirme que a cópia carregada contém `references/dashboard.md`, `references/dashboard-designer.md` e a entrada `DASHBOARD` em `SKILL.md`. [Ver como conferir e atualizar](docs/INSTALLATION.md).
 
 ### Abrir no chat
 
@@ -207,6 +214,7 @@ Selecione a skill e use os exemplos abaixo no chat. Se chamar apenas a skill, a 
 | Priorizar intervenções | `SUGGEST por onde começo no financeiro?` |
 | Agrupar controles | `FILTERS organize período e status na lista de vendas` |
 | Planejar uma tela | `SHAPE cadastro de clientes` |
+| Reconstruir um dashboard | `DASHBOARD priorize os atrasos no painel de entregas e reduza os botões` |
 | Redesenhar um fluxo | `REDESIGN painel de cobranças` |
 | Melhorar a tabela | `TABLE mantenha os saldos legíveis no celular` |
 | Remover repetições | `DISTILL simplifique o resumo mensal` |
@@ -214,14 +222,14 @@ Selecione a skill e use os exemplos abaixo no chat. Se chamar apenas a skill, a 
 | Comparar versões | `VISUAL QA confira o pagamento antes e depois` |
 
 <details>
-<summary><strong>Consultar os 30 comandos por área</strong></summary>
+<summary><strong>Consultar os 31 comandos por área</strong></summary>
 
 | Área | Comandos |
 | --- | --- |
 | Revisão geral | `MAGIC` · `SUGGEST` · `CRITIQUE` · `AUDIT` · `VISUAL QA` |
 | Contexto e design system | `INIT` · `DOCUMENT` · `EXTRACT` · `DESIGN SYSTEM` |
 | Estrutura e navegação | `SHAPE` · `REDESIGN` · `LAYOUT` · `ONBOARD` |
-| Dispositivos e dados | `RESPONSIVE` · `ADAPT` · `ADAPTIVE` · `TABLE` · `FILTERS` |
+| Dispositivos e dados | `DASHBOARD` · `RESPONSIVE` · `ADAPT` · `ADAPTIVE` · `TABLE` · `FILTERS` |
 | Hierarquia e conteúdo | `DISTILL` · `CLARIFY` · `TYPESET` · `COLORIZE` |
 | Direção visual | `BOLDER` · `QUIETER` · `DELIGHT` · `OVERDRIVE` |
 | Interação e qualidade | `ANIMATE` · `HARDEN` · `OPTIMIZE` · `POLISH` |
@@ -238,6 +246,24 @@ No Codex, por exemplo, você pode enviar `$magic-page-lauren`, `$magic-page-laur
 </details>
 
 ## `05` Antes e depois
+
+### Dashboard comercial
+
+Em uma demonstração com dados fictícios, a receita total supera a meta em 1,8%. Mesmo assim, dois canais ficaram abaixo do esperado. A nova composição mostra essa diferença na primeira tela do notebook.
+
+![Indicadores, evolução da receita, ranking por região e resultado por canal. Loja física e parceiros aparecem abaixo da meta.](evals/evidence/dashboard-after.png)
+
+| Em 1366 × 768 | [Antes](evals/evidence/dashboard-before.png) | [Depois](evals/evidence/dashboard-after.png) |
+| --- | ---: | ---: |
+| Filtros | 265 × 71 px | 96 × 34 px |
+| Exportar CSV | 265 × 71 px | 146 × 34 px |
+| Linhas completas visíveis sem rolar | 0 | 5 |
+
+Para experimentar, abra o [HTML de demonstração](.agents/skills/magic-page-lauren/assets/dashboard.html) da cópia local no navegador. Em **Filtros**, aplique o primeiro semestre. Selecione **Sul** no gráfico. O título, as metas, os canais e o CSV passam a refletir a região. Use **Todas as regiões** para voltar sem perder o semestre. No rodapé, confira a data de referência e o cálculo de cada indicador. [No celular](evals/evidence/dashboard-mobile.png), os botões têm 44 px de altura e a tabela tem rolagem própria.
+
+O [guia DASHBOARD](.agents/skills/magic-page-lauren/references/dashboard.md) orienta a Lauren a medir os controles citados, verificar os dados e corrigir o que ainda falhar. Em um segundo teste, a Lauren refez um painel de entregas. [Antes da intervenção](evals/evidence/deliveries-before.png), nenhum pedido inteiro aparecia sem rolagem. [Depois](evals/evidence/deliveries-after.png), os seis ficaram visíveis com os dois atrasados no topo.
+
+### Tabela de faturas
 
 Em um teste com dados fictícios, a tabela de faturas ocupava **788 px em uma tela de 320 px**. A pessoa precisava arrastar a página para encontrar o saldo e a ação. Após a mudança, as quatro colunas couberam na tela.
 
@@ -275,7 +301,7 @@ O modo `CRITIQUE` avalia dez heurísticas e seis dimensões de UX. Sem evidênci
 | [agents/openai.yaml](.agents/skills/magic-page-lauren/agents/openai.yaml) | Configura nome, descrição e sugestão inicial no Codex. |
 | [references](.agents/skills/magic-page-lauren/references) | Reúne os guias que a Lauren consulta conforme a tarefa. |
 | [scripts](.agents/skills/magic-page-lauren/scripts) | Oferece ferramentas opcionais para inspecionar o projeto, ordenar evidências e comparar imagens. |
-| [evals](evals/README.md) | Contém 15 cenários de avaliação, exemplos e testes reproduzíveis. |
+| [evals](evals/README.md) | Contém 17 cenários de avaliação, exemplos e testes reproduzíveis. |
 
 `INIT` registra público, tarefas e regras em `PRODUCT.md`. `DOCUMENT` reúne identidade, tokens e componentes em `DESIGN.md`. Você decide se a Lauren deve criar ou atualizar cada documento.
 
@@ -300,5 +326,7 @@ Os utilitários independentes aceitam Python 3.10+. O comparador local trabalha 
 [Arquitetura e exemplos dos utilitários](docs/ARCHITECTURE.md) · [Critérios de avaliação](evals/README.md)
 
 </details>
+
+O método de dashboards incorpora uma adaptação do [Dashboard Designer do Claude-Cortex](https://github.com/NickCrew/Claude-Cortex/blob/main/skills/dashboard-designer/SKILL.md), de Nicholas Ferguson e comunidade, sob [licença MIT](.agents/skills/magic-page-lauren/licenses/Claude-Cortex-MIT.txt). A instalação da Lauren já inclui essa adaptação.
 
 [Instalação](docs/INSTALLATION.md) · [Guia de uso](docs/USAGE.md) · [Comandos](docs/MODES.md) · [Contribuir](docs/CONTRIBUTING.md) · [Histórico](CHANGELOG.md) · [Direitos de uso](LICENSE)

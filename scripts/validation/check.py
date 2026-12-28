@@ -17,10 +17,11 @@ ROOT = Path(__file__).resolve().parents[2]
 NAME = "magic-page-lauren"
 SKILL = ROOT / ".agents/skills" / NAME
 ENTRY = SKILL / "SKILL.md"
-COMMANDS = set("MAGIC FILTERS SHAPE SUGGEST INIT DOCUMENT EXTRACT CRITIQUE AUDIT REDESIGN POLISH BOLDER "
+COMMANDS = set("MAGIC DASHBOARD FILTERS SHAPE SUGGEST INIT DOCUMENT EXTRACT CRITIQUE AUDIT REDESIGN POLISH BOLDER "
                "QUIETER DISTILL HARDEN ONBOARD ANIMATE COLORIZE TYPESET LAYOUT DELIGHT "
                "OVERDRIVE CLARIFY ADAPT OPTIMIZE TABLE ADAPTIVE RESPONSIVE".split())
 COMMANDS.update(("DESIGN SYSTEM", "VISUAL QA"))
+ALIASES = {"DASHBOARD-DESIGNER": "DASHBOARD"}
 PARSER = MarkdownIt().enable("table")
 
 
@@ -49,7 +50,7 @@ def documents():
     files.update((ROOT / "docs").rglob("*.md"))
     files.update((ROOT / "evals").rglob("*.md"))
     files.update(SKILL.rglob("*.md"))
-    graph, routes, examples = {}, {}, set()
+    graph, routes, aliases, examples = {}, {}, {}, set()
     for path in sorted(files):
         graph[path] = set()
         for token in PARSER.parse(path.read_text(encoding="utf-8")):
@@ -68,6 +69,8 @@ def documents():
                 graph[path].add(dest)
                 if path == ENTRY and child.type == "link_open":
                     label = children[i + 1].content
+                    if label.upper() in ALIASES:
+                        aliases[label.upper()] = dest
                     if label in COMMANDS:
                         require(label not in routes, f"Duplicate route: {label}")
                         require(dest.parent == SKILL / "references" and dest.suffix == ".md",
@@ -75,14 +78,21 @@ def documents():
                         routes[label] = dest
     require(set(routes) == COMMANDS, f"Missing commands: {COMMANDS-set(routes)}")
     require(len(set(routes.values())) == len(COMMANDS), "Expected dedicated references")
+    for alias, command in ALIASES.items():
+        require(aliases.get(alias) == routes[command], f"Alias {alias} must link to {command}")
+    require(list(SKILL.rglob("SKILL.md")) == [ENTRY], "Keep a single installable entry point")
     seen, remaining = set(), [ENTRY]
     while remaining:
         path = remaining.pop()
         if path not in seen:
             seen.add(path)
             remaining.extend(graph.get(path, set()))
-    for part in [*SKILL.rglob("*.md"), *SKILL.rglob("*.py")]:
-        require(part in seen, f"Unreachable skill resource: {part}")
+    for part in SKILL.rglob("*"):
+        if part.is_file() and part.suffix in {".md", ".py", ".txt", ".html"}:
+            require(part in seen, f"Unreachable skill resource: {part}")
+    require(SKILL / "references/dashboard-designer.md" in graph[routes["DASHBOARD"]],
+            "DASHBOARD must load its design method")
+    vocabulary = set(routes) | set(aliases)
     used = set()
     for example in examples:
         mention, *words = example.upper().split()
@@ -90,13 +100,13 @@ def documents():
         if not words:
             continue
         phrase = " ".join(words)
-        match = next((key for key in sorted(routes, key=len, reverse=True)
+        match = next((key for key in sorted(vocabulary, key=len, reverse=True)
                      if phrase == key or phrase.startswith(key + " ")), None)
         require(match is not None, f"Unrouted example: {example}")
         used.add(match)
-    require("$" + NAME in examples and used == COMMANDS, f"Examples missing for {COMMANDS-used}")
+    require("$" + NAME in examples and used == vocabulary, f"Examples missing for {vocabulary-used}")
     print(f"{len(files)} documents, {sum(map(len, graph.values()))} link targets, "
-          f"{len(routes)} command routes, {len(examples)} prompt examples checked")
+          f"{len(routes)} command routes, aliases: {len(aliases)}, {len(examples)} prompt examples checked")
 
 
 def discovery():

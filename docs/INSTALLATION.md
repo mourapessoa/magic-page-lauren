@@ -32,6 +32,22 @@ The [copy helper](../scripts/install.py) also accepts `--agent codex`, `--agent 
 
 For a manual installation, copy the complete `magic-page-lauren` folder into the location above. The resulting path ends in `magic-page-lauren/SKILL.md`. Open the target project and restart the session if needed. There is no need to install any Python packages or global agent configuration for the Markdown workflow.
 
+## Check an existing copy
+
+A local installation is independent of this checkout. From the application root, point `skill` at the installation the agent actually reads. For Claude Code replace `.agents` with `.claude`.
+
+```sh
+skill=.agents/skills/magic-page-lauren
+grep -F '[DASHBOARD](references/dashboard.md)' "$skill/SKILL.md" &&
+  test -s "$skill/references/dashboard.md" &&
+  test -s "$skill/references/dashboard-designer.md" &&
+  test -s "$skill/licenses/Claude-Cortex-MIT.txt" &&
+  test -s "$skill/assets/dashboard.html" &&
+  echo "Dashboard guide and example found"
+```
+
+If these checks fail, compare the complete folder with the updated source. Preserve any local customizations outside skill discovery paths before replacing a copy. Install into the empty destination and review the resulting diff. Open a fresh session and confirm the agent can read the dashboard guide. For a one-off trial, a file-reading agent with access to both locations can follow the absolute path to the updated SKILL.md while working only in the intended app.
+
 ## Agents with file access
 
 If native discovery is missing, give the agent the path to the installed skill and your task. From this checkout you can use the following message directly.

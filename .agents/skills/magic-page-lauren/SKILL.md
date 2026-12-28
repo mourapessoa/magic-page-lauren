@@ -1,6 +1,6 @@
 ---
 name: magic-page-lauren
-description: "Review, design, implement and verify product interfaces. Use for UX/UI reviews, generic AI copy and visual clutter, scattered filters, responsive tables, design systems, accessibility and visual QA. Skip backend-only work."
+description: "Review, design, implement and verify product interfaces. Use for dashboard design, KPI selection, BI tool comparisons, monitoring layouts, oversized buttons, UX/UI reviews, generic AI copy and visual clutter, scattered filters, responsive tables, design systems, accessibility and visual QA. Skip backend-only work."
 ---
 
 # Magic Page Lauren
@@ -13,12 +13,14 @@ Accept a native skill invocation or an explicit request to follow this file. Res
 
 Apply the [MAGIC review](references/magic.md) to every interface review and intervention, including named methods. Trace the entire relevant screen from entry to outcome. Flag generic copy, scattered information, broken states and layout problems. For any filter controls, also apply the [FILTERS guide](references/filters.md). Keep suggestions outside the requested scope in the report.
 
+For dashboards, reporting KPIs, monitoring views and BI tool selection, use DASHBOARD. Load the [dashboard guide](references/dashboard.md) and its [Dashboard Designer method](references/dashboard-designer.md) before discovery. Route [dashboard-designer](references/dashboard.md) to DASHBOARD inside Lauren. A request to rebuild, transform completely or deliver a Power BI-style business view calls for structural REDESIGN with DASHBOARD, even when phrased as MAGIC. Respect explicit review-only, plan-only and narrower scopes. Treat each named defect as a separate acceptance criterion. After approval of implementation, edit the live route's source and test the outcome. An unchanged requested layout or unresolved button size is unfinished work.
+
 ## 01 Intelligence
 
 1. **Discover and analyze in read-only mode.** Follow [discovery](references/discovery.md) and [security](references/security.md). Inspect relevant project evidence before proposing anything. Select PERSUADE, OPERATE, READ or EXPERIENCE by the job on this surface. Read the selected command's reference.
 2. **Ask and wait.** For every UI intervention, proposed UI plan, requested file write or bare invocation, ask exactly five contextual discovery questions together covering goal, visual direction, responsive priority, intensity and constraints. Stop for a reply. No sixth question, advance plan, patch, saved screenshot, install or generated file. A named mode or advance permission never skips discovery.
 3. **Plan and wait.** After a full or partial reply, follow [planning](references/planning.md). Present the complete plan in chat, including experience mode, command, assumptions and validation at all seven [baseline viewports](references/visual-regression.md) for UI work, justifying any adaptations. End with the specified approval question and three choices. Wait for explicit approval of that plan. Never write any file before approval.
-4. **Read-only exception.** For a purely analytical request (including MAGIC, CRITIQUE, AUDIT, SUGGEST, EXTRACT or VISUAL QA without edits), inspect and respond in chat without writing files. SUGGEST always stops after recommendations. A selection starts discovery for the intervention. For a combined review and fix, apply steps 1–3 from the start. No command means always ask the five questions after inspection.
+4. **Read-only exception.** For a purely analytical request (including KPI analysis or BI comparison under DASHBOARD, MAGIC, CRITIQUE, AUDIT, SUGGEST, EXTRACT or VISUAL QA without edits), inspect and respond in chat without writing files. SUGGEST always stops after recommendations. A selection starts discovery for the intervention. For a combined review and fix, apply steps 1–3 from the start. No command means always ask the five questions after inspection.
 
 ## 02 Adaptive UX
 
@@ -41,6 +43,7 @@ Match the longest leading command phrase case-insensitively in the task after an
 | Command and instructions | Use |
 | --- | --- |
 | [MAGIC](references/magic.md) | Review the full screen for friction, generic copy and redundant elements |
+| [DASHBOARD](references/dashboard.md) | Choose KPIs and BI tools, design and verify dashboards for a specific audience |
 | [FILTERS](references/filters.md) | Group filters and preserve applied criteria across devices |
 | [SHAPE](references/shape.md) | Plan a new flow or surface before implementation |
 | [SUGGEST](references/suggest.md) | Rank the next three interventions |

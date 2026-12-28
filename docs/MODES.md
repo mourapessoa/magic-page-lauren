@@ -16,6 +16,7 @@ Examples use the Codex prefix. For another agent use its [skill invocation](INST
 | Method | Purpose | Example |
 | --- | --- | --- |
 | [MAGIC](../.agents/skills/magic-page-lauren/references/magic.md) | Review the entire screen for clutter, stock copy and hidden usability defects | `$magic-page-lauren magic review the invoice screen` |
+| [DASHBOARD](../.agents/skills/magic-page-lauren/references/dashboard.md) | Use [Dashboard Designer](../.agents/skills/magic-page-lauren/references/dashboard-designer.md) for audience, KPIs, BI choice and hierarchy. Implement approved dashboards and check the rendered task | `$magic-page-lauren dashboard refaça o painel comercial e corrija os botões grandes` |
 | [FILTERS](../.agents/skills/magic-page-lauren/references/filters.md) | Group related filters and keep the applied scope visible | `$magic-page-lauren filters group period, status and owner` |
 | [SHAPE](../.agents/skills/magic-page-lauren/references/shape.md) | Plan a new flow or surface before implementation | `$magic-page-lauren shape a new subscription flow` |
 | [SUGGEST](../.agents/skills/magic-page-lauren/references/suggest.md) | Rank the next three interventions | `$magic-page-lauren suggest next steps for the billing area` |
