@@ -2,7 +2,7 @@
 
 ## Runtime boundary
 
-[SKILL.md](../.agents/skills/magic-page-lauren/SKILL.md) owns the safety rules, phases and command directory. [Interface metadata](../.agents/skills/magic-page-lauren/agents/openai.yaml) supplies the picker name and starting prompt. The entry point links to each method directly. Method references link to supporting knowledge when relevant. Repository tools and evaluations stay outside the installable unit.
+[SKILL.md](../.agents/skills/magic-page-lauren/SKILL.md) owns the safety rules, phases and command directory. [Interface metadata](../.agents/skills/magic-page-lauren/agents/openai.yaml) supplies the Codex picker name and starting prompt. Other agents can load the same Markdown instructions directly. The [installer](../scripts/install.py) copies the runtime into the selected host directory. The entry point links to each method directly. Method references link to supporting knowledge when relevant. Repository tools and evaluations stay outside the installable unit.
 
 The design uses the general idea of a modular design skill, informed by the [Impeccable project](https://github.com/pbakaus/impeccable). The workflow, reference content, scripts, tests and scoring procedures here are independently authored. No external skill, remote service or shell command dispatcher is required.
 

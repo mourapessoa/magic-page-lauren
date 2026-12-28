@@ -103,6 +103,17 @@ class Tools(unittest.TestCase):
         with self.assertRaises(ValueError):
             evidence.suggest(rows * 2)
 
+    def test_filter_and_copy_recommendations(self):
+        rows = [
+            dict(command="MAGIC", impact=2, reach=1, complexity=1, count=3,
+                 evidence="The same generic instruction repeats across three headings"),
+            dict(command="FILTERS", impact=3, reach=2, complexity=2, count=1,
+                 evidence="The selected period is outside the results panel"),
+        ]
+        report = evidence.suggest(rows)
+        self.assertEqual([item["command"] for item in report["measured"]], ["FILTERS", "MAGIC"])
+        self.assertEqual(report["open_slots"], 1)
+
     def test_complete_and_incomplete_reviews(self):
         sample = {"dimensions": {k: {"rating": 3, "evidence": "Test observation"} for k in evidence.DIMENSIONS},
                   "heuristics": {k: {"rating": 2, "evidence": "Measured friction"} for k in evidence.HEURISTICS}}

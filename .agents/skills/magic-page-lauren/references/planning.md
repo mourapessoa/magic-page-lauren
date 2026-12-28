@@ -4,7 +4,7 @@ After the discovery reply, post **Magic Page Lauren implementation plan** in cha
 
 1. Current interface or new-product baseline, evidence source and unverified areas.
 2. Problems, where they occur, affected users and consequences.
-3. Opportunities prioritized by task value, with a concrete design direction.
+3. Opportunities ranked by task value. Identify what stays, what moves together, what becomes optional and the evidence for each removal. For filters include the [grouping plan](filters.md).
 4. Mobile journey, navigation, priority information, touch and narrow layouts.
 5. Desktop composition, useful density, actions, keyboard and tablet transition.
 6. Proposed CSS and JavaScript work, state ownership and performance effects.

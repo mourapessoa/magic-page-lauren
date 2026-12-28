@@ -4,6 +4,8 @@ Inspect the target first. Reuse one evidence record. For missing context verify 
 
 | Signal | Route |
 | --- | --- |
+| Generic phrasing combined with visual noise or disconnected actions | MAGIC |
+| Date, status and other controls scattered across a single result set | FILTERS |
 | Missing product context or design record | INIT or DOCUMENT respectively |
 | Inconsistent spacing, gutters or alignment | LAYOUT |
 | Unclear or clipping hierarchy | TYPESET |

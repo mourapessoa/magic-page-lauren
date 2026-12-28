@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="696" viewBox="0 0 800 464" role="img" aria-labelledby="title desc">
+  <title id="title">Onde a Magic Page Lauren atua na consulta de faturas</title>
+  <desc id="desc">TYPESET define a hierarquia do título. FILTERS agrupa os filtros ao lado da busca. TABLE mantém os saldos alinhados. HARDEN protege o envio. VISUAL QA verifica o resultado da ação em telas diferentes.</desc>
+  <defs>
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.9" fill="#343466"/>
+    </pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "DejaVu Sans", sans-serif; fill: #f7f6ff }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, "DejaVu Sans Mono", monospace }
+      .label { font-weight: bold; font-size: 23px }
+      .detail { font-size: 17px; fill: #d1d3ec }
+      .quiet { fill: #b4b7db }
+      .mint { fill: #6fffb3 }
+      .gold { fill: #ffd35f }
+      .lilac { fill: #c7a7ff }
+      .blue { fill: #74ddff }
+      .rose { fill: #ff94be }
+      .guide { fill: none; stroke-width: 2; stroke-linejoin: round }
+    </style>
+  </defs>
+  <rect width="800" height="464" fill="#080920"/>
+  <rect width="800" height="464" fill="url(#dots)"/>
+  <rect width="800" height="34" fill="#363875"/>
+  <circle cx="19" cy="17" r="5" fill="#ff738d"/>
+  <circle cx="37" cy="17" r="5" fill="#ffd35f"/>
+  <circle cx="55" cy="17" r="5" fill="#6fffa7"/>
+  <text class="mono" x="400" y="22" font-size="14" text-anchor="middle">~/financeiro/faturas</text>
+  <!-- Sample product screen -->
+  <rect x="26" y="56" width="364" height="386" rx="14" fill="#151733" stroke="#545586" stroke-width="1.5"/>
+  <text x="48" y="93" font-size="25" font-weight="bold">Faturas em aberto</text>
+  <text x="48" y="116" class="quiet" font-size="15">Março de 2026 · Vencidas</text>
+  <rect x="48" y="130" width="176" height="50" rx="8" fill="#0c0f26" stroke="#565b86"/>
+  <g stroke="#b4b7db" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <circle cx="73" cy="153" r="7.5"/>
+    <path d="m79 159 6 6"/>
+  </g>
+  <text x="98" y="161" class="quiet" font-size="17">Buscar</text>
+  <rect x="234" y="130" width="132" height="50" rx="8" fill="#263556" stroke="#74ddff"/>
+  <text x="248" y="161" font-size="17" font-weight="bold">Filtros (2)</text>
+  <g font-size="15" font-weight="bold">
+    <text x="48" y="213" class="quiet">Fatura</text>
+    <text x="143" y="213" class="quiet">Cliente</text>
+    <text x="334" y="213" class="quiet" text-anchor="end">Saldo</text>
+  </g>
+  <path d="M48 225H366M48 265H366" stroke="#383c5e"/>
+  <g font-size="17">
+    <text class="mono" x="48" y="251">BR-497</text>
+    <text x="143" y="251">Clínica</text>
+    <text class="mono" x="334" y="251" text-anchor="end">R$ 890,90</text>
+    <text class="mono" x="48" y="292">BR-498</text>
+    <text x="143" y="292">Estúdio</text>
+    <text class="mono" x="334" y="292" text-anchor="end">R$ 1.240,00</text>
+  </g>
+  <rect x="48" y="315" width="246" height="50" rx="8" fill="#6fffb3"/>
+  <text x="171" y="346" font-size="17" style="fill:#082c24" font-weight="bold" text-anchor="middle">Conferir BR-497</text>
+  <path d="m50 403 6 6 12-14" fill="none" stroke="#6fffb3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="79" y="409" font-size="17">BR-497 conferida</text>
+  <!-- Links from individual elements to their prompt commands -->
+  <g class="guide">
+    <path d="M328 85H421V94H449" stroke="#c7a7ff"/>
+    <path d="M350 155H414V170H449" stroke="#74ddff"/>
+    <path d="M356 246H449" stroke="#ffd35f"/>
+    <path d="M314 340H414V322H449" stroke="#ff94be"/>
+    <path d="M270 403H414V398H449" stroke="#6fffb3"/>
+  </g>
+  <circle cx="328" cy="85" r="5" fill="#c7a7ff"/>
+  <circle cx="350" cy="155" r="5" fill="#74ddff"/>
+  <circle cx="356" cy="246" r="5" fill="#ffd35f"/>
+  <circle cx="314" cy="340" r="5" fill="#ff94be"/>
+  <circle cx="270" cy="403" r="5" fill="#6fffb3"/>
+  <g class="label">
+    <text class="mono lilac" x="466" y="90">TYPESET</text>
+    <text class="mono blue" x="466" y="166">FILTERS</text>
+    <text class="mono gold" x="466" y="242">TABLE</text>
+    <text class="mono rose" x="466" y="318">HARDEN</text>
+    <text class="mono mint" x="466" y="394">VISUAL QA</text>
+  </g>
+  <g>
+    <text class="detail" x="466" y="115">Destaca o título da página.</text>
+    <text class="detail" x="466" y="191">Agrupa período e status.</text>
+    <text class="detail" x="466" y="267">Alinha os valores por coluna.</text>
+    <text class="detail" x="466" y="343">Evita enviar duas vezes.</text>
+    <text class="detail" x="466" y="419">Confere a resposta em cada tela.</text>
+  </g>
+</svg>

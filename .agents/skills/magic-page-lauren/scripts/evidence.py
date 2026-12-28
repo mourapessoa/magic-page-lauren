@@ -5,7 +5,7 @@ import sys
 
 DIMENSIONS = ("visual", "responsive", "accessibility", "architecture", "interaction", "consistency")
 HEURISTICS = tuple(str(i) for i in range(1, 11))
-ACTIONS = {"INIT", "DOCUMENT", "LAYOUT", "TYPESET", "ADAPT", "TABLE", "AUDIT",
+ACTIONS = {"MAGIC", "FILTERS", "INIT", "DOCUMENT", "LAYOUT", "TYPESET", "ADAPT", "TABLE", "AUDIT",
            "DISTILL", "DESIGN SYSTEM", "HARDEN", "POLISH", "OPTIMIZE", "VISUAL QA"}
 
 

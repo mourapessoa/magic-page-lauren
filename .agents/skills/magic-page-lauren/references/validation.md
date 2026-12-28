@@ -9,6 +9,7 @@ For example, an operator must reach invoice actions at 375 px. The page initiall
 - Run the project's applicable build, lint, type checks and tests after approval. Record exact commands, failures and pre-existing problems. Compare public component props, events, navigation, permissions, data operations, persistence and keyboard behavior with the baseline.
 - Follow [visual regression](visual-regression.md). Test mobile, tablet and desktop, breakpoint neighbors and intermediate container widths. Inspect final screenshots, long strings, loading, empty, success and recovery states. Compare tables, buttons, focus, overflow, interactions and shared consumers.
 - Check [accessibility](accessibility.md), [performance](performance.md) and [localization](internationalization.md). Investigate console, hydration and network errors in a safe preview. Document checks that cannot run.
+- Recheck the whole screen after cleanup. Trace removed facts and actions to their surviving locations. For [filters](filters.md) exercise apply, cancel, reset, empty results and restoration. Verify identifiers, negative signs and meaningful punctuation survive wording edits.
 - During polish recheck alignment, text rhythm, spacing, proportion, hierarchy and unnecessary repetition. After each fix recapture affected states and rerun relevant checks. Never reuse a stale passing result.
 
 ## Report the outcome

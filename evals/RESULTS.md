@@ -9,9 +9,15 @@ This run used local, synthetic examples, an isolated Codex workspace and a Firef
 | Skill metadata | The bundled Codex skill validator accepted SKILL.md. YAML parsing and interface checks passed. |
 | Installation | Copying the runtime into an empty test worktree preserved all files. A second installation refused to overwrite the first. |
 | Discovery | Codex CLI 0.180.0 returned Magic Page Lauren enabled with repository scope in the source and isolated installations. The server reported sandbox helper and Linux namespace restrictions during the temporary run. The discovery request succeeded. No model turn was requested from that server. |
-| Routing | All 28 command references resolve. The examples exercise command names and a bare mention through a static route check. The model was exercised separately on selected prompts only. |
-| Automated checks | 21 tests passed, with 15 numbered cases, on Python 3.14.4 and Playwright 1.62.0 using a local Firefox-compatible build 159.0-beta.48. |
+| Routing | All 30 command references resolve. The examples exercise command names and a bare mention through a static route check. The model was exercised separately on selected prompts only. |
+| Automated checks | 24 tests passed, with 15 numbered cases, on Python 3.14.4 and Playwright 1.62.0 using a local Firefox-compatible build 159.0-beta.48. |
 | Failure handling | With Playwright imports unavailable the helper returned a partial result, exit code 2 and alternatives. A malformed package manifest also produced a partial inventory. |
+
+## Portable agent checks
+
+The installer was exercised against four disposable projects for Codex, Cursor, Devin and Claude Code. All four received byte-identical skill resources under the expected path. Repeated installation preserved edits. A linked destination was rejected. Codex discovery was verified with the local application server. Cursor, Claude Code and Devin runtime invocation was not tested here.
+
+In an independent file-based trial, the reviewer followed SKILL.md directly. MAGIC identified scattered filters, a duplicate total, a promotional slogan and a risky minimum width. It kept the distinct metric for another month, the hyphenated invoice number and the negative amount. A subsequent FILTERS planning request elicited five contextual questions, stopped for an answer and returned a mobile and desktop proposal with an approval decision. The source file hash remained unchanged. The trial exposed ambiguity about visible date shortcuts and initial criteria. The guide now distinguishes keeping a shortcut from keeping it always visible and requires preserving existing defaults.
 
 ## Matched renders
 

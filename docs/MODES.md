@@ -11,10 +11,12 @@ An experience mode describes the user's objective. A command chooses the method.
 
 ## Command directory
 
-Use these as natural-language prompts in Codex. The two-word command names stay together. A named method never skips the approval workflow for edits.
+Examples use the Codex prefix. For another agent use its [skill invocation](INSTALLATION.md) and keep the task that follows. Two-word command names stay together. A named method never skips the approval workflow for edits.
 
 | Method | Purpose | Example |
 | --- | --- | --- |
+| [MAGIC](../.agents/skills/magic-page-lauren/references/magic.md) | Review the entire screen for clutter, stock copy and hidden usability defects | `$magic-page-lauren magic review the invoice screen` |
+| [FILTERS](../.agents/skills/magic-page-lauren/references/filters.md) | Group related filters and keep the applied scope visible | `$magic-page-lauren filters group period, status and owner` |
 | [SHAPE](../.agents/skills/magic-page-lauren/references/shape.md) | Plan a new flow or surface before implementation | `$magic-page-lauren shape a new subscription flow` |
 | [SUGGEST](../.agents/skills/magic-page-lauren/references/suggest.md) | Rank the next three interventions | `$magic-page-lauren suggest next steps for the billing area` |
 | [INIT](../.agents/skills/magic-page-lauren/references/product-context.md) | Capture product knowledge in PRODUCT.md | `$magic-page-lauren init capture the product roles` |
@@ -37,9 +39,9 @@ Use these as natural-language prompts in Codex. The two-word command names stay 
 | [OVERDRIVE](../.agents/skills/magic-page-lauren/references/overdrive.md) | Explore ambitious directions within a performance budget | `$magic-page-lauren overdrive a gallery concept` |
 | [CLARIFY](../.agents/skills/magic-page-lauren/references/clarify.md) | Make labels, messages and recovery clear | `$magic-page-lauren clarify the cancellation dialog` |
 | [ADAPT](../.agents/skills/magic-page-lauren/references/adapt.md) | Adapt components to space, input and task | `$magic-page-lauren adapt the search toolbar` |
-| [RESPONSIVE](../.agents/skills/magic-page-lauren/references/responsive.md) | Repair reflow across supported sizes | `$magic-page-lauren responsive the product listing` |
+| [RESPONSIVE](../.agents/skills/magic-page-lauren/references/responsive.md) | Repair reflow across supported sizes | `$magic-page-lauren responsive tabela de clientes` |
 | [ADAPTIVE](../.agents/skills/magic-page-lauren/references/adaptive.md) | Design distinct mobile, tablet and desktop workflows | `$magic-page-lauren adaptive the financial ledger` |
-| [OPTIMIZE](../.agents/skills/magic-page-lauren/references/optimize.md) | Reduce measurable rendering costs | `$magic-page-lauren optimize tabela de clientes` |
+| [OPTIMIZE](../.agents/skills/magic-page-lauren/references/optimize.md) | Reduce measurable rendering costs | `$magic-page-lauren optimize the product listing` |
 | [TABLE](../.agents/skills/magic-page-lauren/references/tables.md) | Preserve comparisons, data and actions on narrow screens | `$magic-page-lauren table the dispatch workspace` |
 | [DESIGN SYSTEM](../.agents/skills/magic-page-lauren/references/design-system.md) | Evolve shared components and tokens | `$magic-page-lauren design system the existing button variants` |
 | [VISUAL QA](../.agents/skills/magic-page-lauren/references/visual-regression.md) | Compare renders, geometry and interactions | `$magic-page-lauren visual qa the invoice comparison flow` |

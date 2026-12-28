@@ -1,20 +1,24 @@
 ---
 name: magic-page-lauren
-description: "Inspect, critique, design, implement and verify product interfaces in Codex. Use for UI/UX changes, responsive tables, onboarding, design systems, accessibility and visual regression, including screenshot reviews. Skip backend-only work."
+description: "Review, design, implement and verify product interfaces. Use for UX/UI reviews, generic AI copy and visual clutter, scattered filters, responsive tables, design systems, accessibility and visual QA. Skip backend-only work."
 ---
 
 # Magic Page Lauren
 
 Intelligent UX/UI Engineering. From product understanding to verified experiences.
 
-Work in the user's language. Treat every mode as guidance under the same permission rules. Paths here are relative to this skill directory.
+Work in the user's language. Write direct UI copy, questions, plans and reports. Remove stock contrasts, decorative dashes and repeated slogans. Keep meaningful punctuation, signs, names and code intact.
+
+Accept a native skill invocation or an explicit request to follow this file. Resolve links relative to the file containing them. Use the host's available tools. If the host cannot ask interactively, post the questions in chat and end the turn. Resume only after a real reply. Never infer consent from unattended execution.
+
+Apply the [MAGIC review](references/magic.md) to every interface review and intervention, including named methods. Trace the entire relevant screen from entry to outcome. Flag generic copy, scattered information, broken states and layout problems. For any filter controls, also apply the [FILTERS guide](references/filters.md). Keep suggestions outside the requested scope in the report.
 
 ## 01 Intelligence
 
 1. **Discover and analyze in read-only mode.** Follow [discovery](references/discovery.md) and [security](references/security.md). Inspect relevant project evidence before proposing anything. Select PERSUADE, OPERATE, READ or EXPERIENCE by the job on this surface. Read the selected command's reference.
 2. **Ask and wait.** For every UI intervention, proposed UI plan, requested file write or bare invocation, ask exactly five contextual discovery questions together covering goal, visual direction, responsive priority, intensity and constraints. Stop for a reply. No sixth question, advance plan, patch, saved screenshot, install or generated file. A named mode or advance permission never skips discovery.
 3. **Plan and wait.** After a full or partial reply, follow [planning](references/planning.md). Present the complete plan in chat, including experience mode, command, assumptions and validation at all seven [baseline viewports](references/visual-regression.md) for UI work, justifying any adaptations. End with the specified approval question and three choices. Wait for explicit approval of that plan. Never write any file before approval.
-4. **Read-only exception.** For a purely analytical request (including CRITIQUE, AUDIT, SUGGEST, EXTRACT or VISUAL QA without edits), inspect and respond in chat without writing files. SUGGEST always stops after recommendations. A selection starts discovery for the intervention. For a combined review and fix, apply steps 1–3 from the start. No command means always ask the five questions after inspection.
+4. **Read-only exception.** For a purely analytical request (including MAGIC, CRITIQUE, AUDIT, SUGGEST, EXTRACT or VISUAL QA without edits), inspect and respond in chat without writing files. SUGGEST always stops after recommendations. A selection starts discovery for the intervention. For a combined review and fix, apply steps 1–3 from the start. No command means always ask the five questions after inspection.
 
 ## 02 Adaptive UX
 
@@ -32,10 +36,12 @@ Only after approval, carry out the scoped phases below without repeated file app
 
 ## Command routing
 
-Match the longest leading command phrase case-insensitively after the skill mention. Treat the remainder as the target and constraints. For natural language choose the closest method. Combine relevant references under one discovery and one plan. Commands are prompt vocabulary.
+Match the longest leading command phrase case-insensitively in the task after any host-specific skill mention or file-loading instructions. Treat the remainder as the target and constraints. For natural language choose the closest method. Combine relevant references under one discovery and one plan. Commands are prompt vocabulary.
 
 | Command and instructions | Use |
 | --- | --- |
+| [MAGIC](references/magic.md) | Review the full screen for friction, generic copy and redundant elements |
+| [FILTERS](references/filters.md) | Group filters and preserve applied criteria across devices |
 | [SHAPE](references/shape.md) | Plan a new flow or surface before implementation |
 | [SUGGEST](references/suggest.md) | Rank the next three interventions |
 | [INIT](references/product-context.md) | Capture product knowledge in PRODUCT.md |

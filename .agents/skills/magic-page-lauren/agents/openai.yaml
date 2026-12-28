@@ -1,4 +1,4 @@
 interface:
   display_name: "Magic Page Lauren"
-  short_description: "Design, implement and verify responsive product interfaces"
-  default_prompt: "Use $magic-page-lauren to inspect this interface and plan improvements for mobile and desktop."
+  short_description: "Find UI clutter, repair broken layouts and verify the result"
+  default_prompt: "Use $magic-page-lauren magic to review this screen and suggest the most useful fixes for mobile and desktop."

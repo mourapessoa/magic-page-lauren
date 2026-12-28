@@ -1,6 +1,12 @@
 # Working with Magic Page Lauren
 
-Start in the relevant application directory. Mention the page, task, data that must survive and any non-negotiable constraint. Use an explicit mention to choose the skill. The command is part of the prompt. There is no separate Lauren CLI.
+Start in the relevant application directory. The examples use Codex syntax. For Claude Code, Cursor, Devin or a file-reading agent, [use the corresponding entry point](INSTALLATION.md) and keep the rest of the request. Mention the page, task, data that must survive and any non-negotiable constraint. Use an explicit mention to choose the skill. The command is part of the prompt. There is no separate Lauren CLI.
+
+## Whole-screen review
+
+Use `MAGIC` to review visible copy, hierarchy, grouping, narrow layouts, duplicate actions and interaction states together. A request for suggestions stays in chat. Add a target and the desired outcome. For example, ask to preserve invoice identifiers and verify that the date range shown on screen matches the export.
+
+Use `FILTERS` when the result set has scattered controls. Request one grouped entry, an applied summary, a clear reset policy and a check that cancellation keeps the current results. A request to change the interface starts discovery.
 
 ## Read-only work
 

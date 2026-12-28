@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 NAME = "magic-page-lauren"
 SKILL = ROOT / ".agents/skills" / NAME
 ENTRY = SKILL / "SKILL.md"
-COMMANDS = set("SHAPE SUGGEST INIT DOCUMENT EXTRACT CRITIQUE AUDIT REDESIGN POLISH BOLDER "
+COMMANDS = set("MAGIC FILTERS SHAPE SUGGEST INIT DOCUMENT EXTRACT CRITIQUE AUDIT REDESIGN POLISH BOLDER "
                "QUIETER DISTILL HARDEN ONBOARD ANIMATE COLORIZE TYPESET LAYOUT DELIGHT "
                "OVERDRIVE CLARIFY ADAPT OPTIMIZE TABLE ADAPTIVE RESPONSIVE".split())
 COMMANDS.update(("DESIGN SYSTEM", "VISUAL QA"))
@@ -154,7 +154,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     metadata()
     documents()
-    for folder in (SKILL / "scripts", ROOT / "evals/cases", ROOT / "scripts/validation"):
+    for folder in (SKILL / "scripts", ROOT / "evals/cases", ROOT / "scripts"):
         for source in folder.rglob("*.py"):
             ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
     if args.codex:
